@@ -6,10 +6,10 @@ class Gravity:
         self.planet_name = planet_name
         self.mu, self.radius = self.get_planet_constants(self.planet_name)
     
-    def get_acceleration(self, position_vector: np.ndarray) -> np.ndarray:
+    def get_gravity_acceleration(self, position_vector: np.ndarray) -> np.ndarray:
         """
         Calculates the 3D acceleration vector due to standard spherical gravity.
-        Formula: a = - (mu * r) / ||r||^3
+        Formula: a = - (mu * r) / ||r||^3, where mu = GM and r the distance from the center of the planet
         
         :param position_vector: 3D NumPy array representing [x, y, z] positions in meters
         :return: 3D NumPy array representing acceleration vector [ax, ay, az] in m/s^2
@@ -41,7 +41,7 @@ if __name__ == "__main__":
         mars_gravity = Gravity("mars")
         print(f"Loaded {mars_gravity.planet_name.capitalize()} successfully!")
         print(f" -> Mu (Standard Gravitational Parameter): {mars_gravity.mu} m^3/s^2")
-        print(f" -> Mean Radius: {mars_gravity.radius} meters")
+        print(f" -> Mean Radius: {mars_gravity.radius} meters+")
         
         # Test gravity acceleration at an arbitrary altitude above Mars' surface
         # E.g., 200km altitude on the x-axis: Mars Radius + 200,000m
