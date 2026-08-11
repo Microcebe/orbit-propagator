@@ -1,3 +1,18 @@
+# Environments
 /venv
-CONCEPTS.md
-RESOURCES.md
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Outputs
+*.png
+data/
