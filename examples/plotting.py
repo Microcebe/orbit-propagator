@@ -23,7 +23,8 @@ def plot_orbit_3d(ys, radius):
     fig = plt.figure(figsize=(7,7))
     ax = fig.add_subplot(projection='3d')
 
-    ax.plot(ys[:, 0]/1e3, ys[:, 1]/1e3, ys[:, 2]/1e3, lw=0.8)
+    norm_coeff = 1e3
+    ax.plot(ys[:, 0]/norm_coeff, ys[:, 1]/norm_coeff, ys[:, 2]/norm_coeff, lw=0.8)
     u = np.linspace(0, 2*np.pi, 40)
     v = np.linspace(0, np.pi, 20)
     R = radius/1e3
@@ -32,7 +33,7 @@ def plot_orbit_3d(ys, radius):
                       R*np.outer(np.ones_like(u), np.cos(v)),
                       color="gray", lw=0.3, alpha=0.5)
 
-    lim = np.abs(ys[:, :3]).max()/1e3
+    lim = np.abs(ys[:, :3]).max()/norm_coeff
     ax.set_box_aspect([1, 1, 1])
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_zlim(-lim, lim)
     ax.set_xlabel("x [km]"); ax.set_ylabel("y [km]"); ax.set_zlabel("z [km]")
