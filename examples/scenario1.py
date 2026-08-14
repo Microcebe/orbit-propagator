@@ -7,13 +7,15 @@ from .plotting import plot_energy
 from environment.planets import Planet
 
 
-MU = Planet.load("earth").mu
+planet = Planet.load("earth")
+MU = planet.mu
+
 
 # --- scenario ---
 a, e, i = 7000e3, 0.01, np.radians(51.6)
 raan, argp, nu = 0.0, 0.0, 0.0
 
-period = 2*np.pi*np.sqrt(a**3/MU)        # 5828.52 s
+period = 2*np.pi*np.sqrt(a**3/MU)
 
 s0 = State.from_elements(a, e, i, raan, argp, nu, MU)
 y0 = np.concatenate([s0.r, s0.v])
