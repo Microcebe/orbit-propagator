@@ -1,7 +1,7 @@
 import numpy as np
-from core import ForceModel
-from core import State
-from core import rk4_step
+from .force_model import ForceModel
+from .state import State
+from .integrators import rk4_step
 
 class Propagator:
     def __init__(self, forces: list[ForceModel], mu=None):

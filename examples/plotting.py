@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from core import Propagator
+from core.propagator import Propagator
 
 def plot_energy(ts, ys, mu, period=None):
     r = np.linalg.norm(ys[:, :3], axis=1)

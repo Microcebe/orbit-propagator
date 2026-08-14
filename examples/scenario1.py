@@ -1,11 +1,13 @@
 import numpy as np
-from core import State
-from core import Propagator
-from forces import PointMassGravity
-from forces import Drag
+from core.state import State
+from core.propagator import Propagator
+from forces.point_mass import PointMassGravity
+from forces.drag import Drag
 from .plotting import plot_energy
+from environment.planets import Planet
 
-MU = 3.986004418e14
+
+MU = Planet.load("earth").mu
 
 # --- scenario ---
 a, e, i = 7000e3, 0.01, np.radians(51.6)
