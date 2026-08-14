@@ -2,6 +2,7 @@ import numpy as np
 from core import State
 from core import Propagator
 from forces import PointMassGravity
+from forces import Drag
 from .plotting import plot_energy
 
 MU = 3.986004418e14
