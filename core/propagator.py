@@ -4,7 +4,7 @@ from .state import State
 from .integrators import rk4_step
 
 class Propagator:
-    def __init__(self, forces: list[ForceModel], mu=None):
+    def __init__(self, forces: list[ForceModel]):
         self.forces = forces
 
     def derivatives(self, t, y):

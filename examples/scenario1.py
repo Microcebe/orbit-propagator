@@ -5,9 +5,11 @@ from forces.point_mass import PointMassGravity
 from forces.drag import Drag
 from .plotting import plot_energy
 from environment.planets import Planet
-
+from spacecraft import Spacecraft
+from environment.atmosphere import Atmosphere 
 
 planet = Planet.load("earth")
+spacecraft = Spacecraft(0.01, 1.33, 2.2, 1.3)
 MU = planet.mu
 
 
@@ -21,7 +23,7 @@ s0 = State.from_elements(a, e, i, raan, argp, nu, MU)
 y0 = np.concatenate([s0.r, s0.v])
 
 # --- run ---
-prop = Propagator([PointMassGravity(MU)])
+prop = Propagator([PointMassGravity(MU), Drag(Atmosphere(planet.atmosphere), spacecraft, planet.radius_mean, planet.omega)])
 ts, ys = prop.propagate(0.0, 10*period, y0, 10.0)
 
 # --- plot ---
