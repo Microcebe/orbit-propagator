@@ -72,4 +72,3 @@ def plot_elements(ts, ys, mu, period=None):
 
     axes[-1].set_xlabel("orbits" if period else "time [s]")
     return fig
-    

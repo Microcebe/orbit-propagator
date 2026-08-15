@@ -3,6 +3,7 @@ from core.state import State
 from core.propagator import Propagator
 from forces.point_mass import PointMassGravity
 from forces.drag import Drag
+from forces.j2 import J2Gravity
 from .plotting import plot_energy
 from .plotting import plot_orbit_3d
 from .plotting import plot_elements
@@ -36,3 +37,10 @@ fig2.savefig("output/orbit.png", dpi=150)
 
 fig3 = plot_elements(ts, ys, MU, period)
 fig3.savefig("output/elements.png", dpi=150)
+
+j2 = J2Gravity(MU, planet.radius_equatorial, planet.j2)
+pmg = PointMassGravity(MU)
+j2_a = j2.acceleration(0,state=s0)
+pmg_a = pmg.acceleration(0,state=s0)
+print(j2_a, pmg_a)
+print(j2_a/pmg_a)
