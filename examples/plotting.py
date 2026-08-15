@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from core.propagator import Propagator
+from core.state import State
 
 def plot_energy(ts, ys, mu, period=None):
     r = np.linalg.norm(ys[:, :3], axis=1)
@@ -38,3 +38,38 @@ def plot_orbit_3d(ys, radius):
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_zlim(-lim, lim)
     ax.set_xlabel("x [km]"); ax.set_ylabel("y [km]"); ax.set_zlabel("z [km]")
     return fig
+
+def plot_elements(ts, ys, mu, period=None):
+    a = np.empty_like(ts)
+    e = np.empty_like(ts)
+    i = np.empty_like(ts)
+    raan = np.empty_like(ts)
+    argp = np.empty_like(ts)
+    nu = np.empty_like(ts)
+
+    for k in range(ts.size):
+        state = State(ys[k, :3], ys[k, 3:], epoch=None, frame="ECI")
+        a[k], e[k], i[k], raan[k], argp[k], nu[k] = state.to_elements(mu)
+    
+    raan = np.unwrap(raan)
+    argp = np.unwrap(argp)
+    nu = np.unwrap(nu)
+
+    x = ts/period if period else ts
+
+    fig, axes = plt.subplots(6, 1, sharex=True, figsize=(8, 10))
+    pairs = [(a/1e3, "a [km]"),
+            (e, "e"),
+            (np.degrees(i), "i [deg]"),
+            (np.degrees(raan), "Ω [deg]"),
+            (np.degrees(argp), "ω [deg]"),
+            (np.degrees(nu), "ν [deg]")]
+    
+    for ax, (y, lab) in zip(axes, pairs):
+        ax.plot(x, y, lw=0.8)
+        ax.set_ylabel(lab)
+        ax.grid(True, alpha=0.3)
+
+    axes[-1].set_xlabel("orbits" if period else "time [s]")
+    return fig
+    

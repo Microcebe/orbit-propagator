@@ -5,6 +5,7 @@ from forces.point_mass import PointMassGravity
 from forces.drag import Drag
 from .plotting import plot_energy
 from .plotting import plot_orbit_3d
+from .plotting import plot_elements
 from environment.planets import Planet
 from spacecraft import Spacecraft
 from environment.atmosphere import Atmosphere 
@@ -24,12 +25,14 @@ s0 = State.from_elements(a, e, i, raan, argp, nu, MU)
 y0 = np.concatenate([s0.r, s0.v])
 
 # --- run ---
-prop = Propagator([PointMassGravity(MU), Drag(Atmosphere(planet.atmosphere), spacecraft, planet.radius_mean, planet.omega)])
+prop = Propagator([PointMassGravity(MU)])#, Drag(Atmosphere(planet.atmosphere), spacecraft, planet.radius_mean, planet.omega)])
 ts, ys = prop.propagate(0.0, 10*period, y0, 10.0)
-
 # --- plot ---
 fig1 = plot_energy(ts, ys, MU, period)
 fig1.savefig("output/energy.png", dpi=150)
 
 fig2 = plot_orbit_3d(ys, planet.radius_equatorial)
 fig2.savefig("output/orbit.png", dpi=150)
+
+fig3 = plot_elements(ts, ys, MU, period)
+fig3.savefig("output/elements.png", dpi=150)
