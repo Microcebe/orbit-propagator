@@ -38,9 +38,10 @@ fig2.savefig("output/orbit.png", dpi=150)
 fig3 = plot_elements(ts, ys, MU, period)
 fig3.savefig("output/elements.png", dpi=150)
 
+# -- j2 gravity testing --
 j2 = J2Gravity(MU, planet.radius_equatorial, planet.j2)
 pmg = PointMassGravity(MU)
 j2_a = j2.acceleration(0,state=s0)
 pmg_a = pmg.acceleration(0,state=s0)
 print(j2_a, pmg_a)
-print(j2_a/pmg_a)
+print(j2_a/pmg_a) # - 1e3
