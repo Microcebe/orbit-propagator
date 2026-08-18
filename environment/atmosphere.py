@@ -1,25 +1,22 @@
+"""Atmospheric density model."""
+
 import numpy as np
+
 from .planets import AtmosphereParams
-import pyshtools as pysh
+
 
 class Atmosphere:
-    def __init__(self, params: AtmosphereParams):
+    """Exponential (barometric) density model."""
 
+    def __init__(self, params: AtmosphereParams):
+        """params : AtmosphereParams, from Planet.atmosphere."""
         self.rho_0 = params.rho_0
         self.h_0 = params.h_0
         self.scale_height = params.scale_height
-        
-    def get_density(self, h: float) -> float :
-        """
-        Calculates the atmospheric density given the altitude (h) using the barometric formula
-        Formula : rho(h) = rho_0 * exp(- (h - h_0) / H), where 
-        rho_0 : reference density at a specific baseline altitude (h_0)
-        h_0 : baseline altitude
-        H : scale height of the planet's atmosphere
 
-        :param h: The satellite's current altitude
-        """
+    def get_density(self, h: float) -> float:
+        """rho(h) = rho_0 * exp(-(h - h_0) / H).
 
-        # If the satellite is below the surface, density is effectively at max (or crashed)
-        return self.rho_0 * np.exp(-(h - self.h_0) / self.scale_height)        
-    
+        h : altitude [m]. Returns density [kg/m^3].
+        """
+        return self.rho_0 * np.exp(-(h - self.h_0) / self.scale_height)

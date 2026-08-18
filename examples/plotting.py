@@ -1,8 +1,17 @@
+"""Diagnostic plots. Each returns a Figure without showing or saving it."""
+
 import matplotlib.pyplot as plt
 import numpy as np
+
 from core.state import State
 
+
 def plot_energy(ts, ys, mu, period=None):
+    """Relative deviation of specific energy over time.
+
+    ts (N,) [s], ys (N,6) [m, m/s], mu [m^3/s^2], period [s] optional.
+    Returns a Figure.
+    """
     r = np.linalg.norm(ys[:, :3], axis=1)
     v2 = np.sum(ys[:, 3:]**2, axis=1)
     E = v2/2 - mu/r
@@ -18,8 +27,12 @@ def plot_energy(ts, ys, mu, period=None):
     ax.grid(True, alpha=0.3)
     return fig
 
-def plot_orbit_3d(ys, radius):
 
+def plot_orbit_3d(ys, radius):
+    """3D trajectory with the central body drawn to scale.
+
+    ys (N,6) [m, m/s], radius [m]. Returns a Figure.
+    """
     fig = plt.figure(figsize=(7,7))
     ax = fig.add_subplot(projection='3d')
 
@@ -39,7 +52,13 @@ def plot_orbit_3d(ys, radius):
     ax.set_xlabel("x [km]"); ax.set_ylabel("y [km]"); ax.set_zlabel("z [km]")
     return fig
 
+
 def plot_elements(ts, ys, mu, period=None):
+    """Six stacked panels of the Keplerian elements over time.
+
+    ts (N,) [s], ys (N,6) [m, m/s], mu [m^3/s^2], period [s] optional.
+    Returns a Figure with a in km and the angles unwrapped, in degrees.
+    """
     a = np.empty_like(ts)
     e = np.empty_like(ts)
     i = np.empty_like(ts)
@@ -50,7 +69,7 @@ def plot_elements(ts, ys, mu, period=None):
     for k in range(ts.size):
         state = State(ys[k, :3], ys[k, 3:], epoch=None, frame="ECI")
         a[k], e[k], i[k], raan[k], argp[k], nu[k] = state.to_elements(mu)
-    
+
     raan = np.unwrap(raan)
     argp = np.unwrap(argp)
     nu = np.unwrap(nu)
@@ -64,7 +83,7 @@ def plot_elements(ts, ys, mu, period=None):
             (np.degrees(raan), "Ω [deg]"),
             (np.degrees(argp), "ω [deg]"),
             (np.degrees(nu), "ν [deg]")]
-    
+
     for ax, (y, lab) in zip(axes, pairs):
         ax.plot(x, y, lw=0.8)
         ax.set_ylabel(lab)
