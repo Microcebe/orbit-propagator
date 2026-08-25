@@ -66,3 +66,18 @@ predicted_rate = compute_argp_rate(MU, a, e, i, RE, J2)
 predicted_rate = np.degrees(predicted_rate) * 24*3600.0
 print("\n--- raan variations ---")
 print(f"rate : {rate} \npredicted rate : {predicted_rate} \nrelative difference : {((rate - predicted_rate)/ predicted_rate) * 100:.2f}%")
+
+# -- sun-synchronous orbits --
+
+earth_rate = 360 / 365.25 #deg/day
+target_rate = np.radians(earth_rate) / (24*3600.0) #rad/s
+a = 7178e3
+e = 0.001
+n = np.sqrt(MU / a**3)
+p = a*(1 - e**2)
+
+i = np.acos(-target_rate / (n * J2 * (RE / p)**2 * 3/2))
+rate = compute_raan_rate(MU, a, e, i, RE, J2)
+
+print("\n--- sun-synchronous orbits ---")
+print(f"computed i : {np.degrees(i)} \ncomputed rate (rad/s) : {rate} \nearth rate (deg/day) : {earth_rate} \nrelative difference : {((rate - target_rate)/ target_rate) * 100:.2f}%")
