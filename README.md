@@ -1,4 +1,4 @@
-# satellite_sim
+# Orbit propagator
 
 Satellite orbit propagator in Python. Work in progress.
 
